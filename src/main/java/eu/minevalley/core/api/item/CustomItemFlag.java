@@ -37,7 +37,13 @@ public enum CustomItemFlag {
      * When a player leaves or joins the server,
      * the item will be removed from the player's inventory.
      */
-    TEMPORARY(0x40);
+    TEMPORARY(0x40),
+
+    /**
+     * Marks the item as a bug item. Bug items are items that were obtained through a bug or exploit
+     * and should not exist in regular gameplay. This flag allows such items to be identified and handled accordingly.
+     */
+    BUG_ITEM(0x80);
 
     public final int bit;
 
