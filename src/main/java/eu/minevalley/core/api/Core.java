@@ -519,4 +519,22 @@ public interface Core extends Proxima {
     @Nullable
     @Contract(pure = true)
     FakeArmorStand getFakeArmorStand(int id);
+
+    /**
+     * Bundles all updates of virtual objects that are made within the given runnable.
+     * <br>
+     * Every player receives the collected updates at once, so that all changes become visible at the same time.
+     * <p>
+     * <b>Note:</b>
+     * <ul>
+     *     <li>This method should only be called from the main thread</li>
+     *     <li>The updates are applied as soon as the runnable has finished, even if it throws an exception</li>
+     *     <li>Nested calls are added to the outermost bundle</li>
+     *     <li>Updates made in tasks that are scheduled within the runnable are not part of the bundle</li>
+     * </ul>
+     *
+     * @param updates runnable that updates the virtual objects
+     * @throws IllegalArgumentException if updates is null
+     */
+    void bundleUpdates(@Nonnull Runnable updates) throws IllegalArgumentException;
 }
